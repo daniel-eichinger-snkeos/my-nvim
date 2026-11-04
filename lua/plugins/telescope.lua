@@ -43,9 +43,10 @@ return {
       local builtin = require 'telescope.builtin'
       -- most used fuzzy finders
       vim.keymap.set('n', '<leader>sf', function()
-        builtin.git_files(themes.get_dropdown {
+        builtin.find_files(themes.get_dropdown {
           prompt_title = 'Search Files',
           previewer = false,
+          find_command = { fd, '--type', 'f', '--hidden', '--exclude', '.git' },
         })
       end, { desc = '[S]earch [F]iles' })
 
