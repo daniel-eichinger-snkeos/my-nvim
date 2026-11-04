@@ -75,6 +75,7 @@ return {
           return name == '.git' or name == 'node_modules'
         end,
       },
+      watch_for_changes = true,
       keymaps = {
         ['<C-h>'] = false,
         ['<C-l>'] = false,
