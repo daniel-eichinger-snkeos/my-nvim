@@ -57,7 +57,3 @@ vim.keymap.set({ 'n', 't' }, '<leader>q', ':bd<cr>', { silent = true, noremap = 
 vim.keymap.set('n', '<leader>j', function()
   vim.cmd "%!jq '.'"
 end, { desc = 'Format buffer with jq' })
-
--- CodeCompanion AI keymaps
-vim.keymap.set({ 'n', 'v' }, '<LocalLeader>ac', '<cmd>CodeCompanionChat Toggle<cr>', { noremap = true, silent = true, desc = '[A]I [C]hat' })
-vim.keymap.set({ 'n', 'v' }, '<LocalLeader>ai', '<cmd>CodeCompanion<cr>', { noremap = true, silent = true, desc = '[A]I [I]nline' })

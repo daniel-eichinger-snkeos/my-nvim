@@ -40,10 +40,8 @@ return {
     },
     opts = {},
   },
-  { -- Your own HTTP REST client for .http files
-    dir = vim.fn.expand '~/dev2/nvim-restclient',
-    name = 'nvim-restclient',
-    main = 'restclient', -- so `opts` calls require('restclient').setup(opts)
+  {
+    'daniel-eichinger-snkeos/nvim-restclient',
     dependencies = { 'nvim-lua/plenary.nvim' },
     ft = { 'http', 'rest' },
     opts = {

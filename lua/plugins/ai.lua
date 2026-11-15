@@ -1,74 +1,27 @@
 return {
-  { -- AI chat and inline completions via Copilot
-    'olimorris/codecompanion.nvim',
+  {
+    'sudo-tee/opencode.nvim',
     dependencies = {
-      'nvim-lua/plenary.nvim',
-      'nvim-treesitter/nvim-treesitter',
-      'github/copilot.vim',
-      'cairijun/codecompanion-agentskills.nvim',
-    },
-    config = function()
-      require('codecompanion').setup {
-        interactions = {
-          chat = {
-            adapter = {
-              name = 'copilot',
-              model = 'claude-sonnet-5',
-            },
-          },
-        },
-        extensions = {
-          agentskills = {
-            opts = {
-              paths = {
-                { '~/.agents/skills', recursive = true },
-              },
-            },
-          },
-        },
-      }
-    end,
-  },
-  { -- opencode.ai terminal integration
-    'nickjvandyke/opencode.nvim',
-    version = 'v0.10.2',
-    dependencies = {
+      'nvim-telescope/telescope.nvim',
+      'saghen/blink.cmp',
       {
-        ---@module "snacks"
-        'folke/snacks.nvim',
-        optional = true,
+        'MeanderingProgrammer/render-markdown.nvim',
         opts = {
-          input = {},
-          picker = {
-            actions = {
-              opencode_send = function(...)
-                return require('opencode').snacks_picker_send(...)
-              end,
-            },
-            win = {
-              input = {
-                keys = {
-                  ['<a-a>'] = { 'opencode_send', mode = { 'n', 'i' } },
-                },
-              },
-            },
-          },
+          anti_conceal = { enabled = false },
+          file_types = { 'markdown', 'opencode_output' },
+        },
+        ft = { 'markdown', 'opencode_output' },
+      },
+    },
+    opts = {
+      keymap = {
+        editor = {
+          ['<leader>og'] = false,
+          ['<leader>ac'] = { 'toggle', desc = '[A]I Chat' },
+          ['<leader>od'] = false,
+          ['<leader>ad'] = { 'diff_open', desc = '[A]I [D]iff' },
         },
       },
     },
-    config = function()
-      ---@type opencode.Opts
-      vim.g.opencode_opts = {}
-
-      vim.keymap.set('n', '<S-C-u>', function()
-        require('opencode').command 'session.half.page.up'
-      end, { desc = 'Scroll opencode up' })
-      vim.keymap.set('n', '<S-C-d>', function()
-        require('opencode').command 'session.half.page.down'
-      end, { desc = 'Scroll opencode down' })
-      vim.keymap.set('n', '<leader>ao', function()
-        require('opencode').toggle()
-      end, { desc = '[a]i [o]pencode chat' })
-    end,
   },
 }
