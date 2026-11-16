@@ -14,6 +14,9 @@ return {
       },
     },
     opts = {
+      quick_chat = {
+        default_model = 'anthropic/claude-sonnet-5-5',
+      },
       ui = {
         window_width = 0.70, -- fraction of editor width
         zoom_width = 0.8, -- fraction of editor width when zoomed
@@ -28,7 +31,6 @@ return {
         input_window = {
           ['<M-m>'] = false,
           ['<S-Tab>'] = { 'switch_mode', mode = { 'n', 'i' }, defer_to_completion = true, desc = 'Switch agent mode' },
-          ['<C-a>'] = { 'mention', mode = { 'n', 'i' }, desc = 'Open mention picker' },
         },
       },
     },
