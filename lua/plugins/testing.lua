@@ -91,11 +91,10 @@ return {
       require('coverage').setup {
         auto_reload = true,
       }
-
-      vim.keymap.set('n', '<leader>ct', '<cmd>CoverageToggle<cr>', { silent = true, desc = '[C]overage [t]oggle' })
-      vim.keymap.set('n', '<leader>cs', '<cmd>Coverage<cr><cmd>CoverageSummary<cr>', { silent = true, desc = '[C]overage [s]ummary' })
     end,
     keys = {
+      { '<leader>ct', '<cmd>CoverageToggle<cr>', silent = true, desc = '[C]overage [t]oggle' },
+      { '<leader>cs', '<cmd>Coverage<cr><cmd>CoverageSummary<cr>', silent = true, desc = '[C]overage [s]ummary' },
       { '<leader>td', function() require('neotest').run.run { suite = false, strategy = 'dap' } end, desc = 'Debug nearest test' },
       { '<leader>tr', ':Neotest run<cr>',          mode = 'n', silent = true, desc = '[T]est [R]un nearest' },
       { '<leader>ts', ':Neotest summary<cr>',      mode = 'n', silent = true, desc = '[T]est [s]ummary' },

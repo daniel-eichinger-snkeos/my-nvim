@@ -14,9 +14,6 @@ return {
       },
     },
     opts = {
-      quick_chat = {
-        default_model = 'anthropic/claude-sonnet-5-5',
-      },
       ui = {
         window_width = 0.70, -- fraction of editor width
         zoom_width = 0.8, -- fraction of editor width when zoomed

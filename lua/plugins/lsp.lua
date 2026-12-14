@@ -117,7 +117,7 @@ return {
           settings = {
             gopls = {
               env = {
-                GOFLAGS = '-tags=integration',
+                GOFLAGS = '-tags=integration,tf_integration',
               },
             },
           },

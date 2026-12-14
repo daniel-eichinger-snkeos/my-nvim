@@ -59,6 +59,7 @@ return {
       spec = {
         { '<leader>s', group = '[S]earch' },
         { '<leader>S', group = '[S]ession' },
+        { '<leader>c', group = '[C]overage' },
         { '<leader>t', group = '[T]oggle' },
         { '<leader>h', group = 'Git [H]unk', mode = { 'n', 'v' } },
       },
